@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Rapport Looker Studio avec menu latéral</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --bg:#1f2a6b; --fg:#fff; --accent:#59a0ff; --muted:rgba(255,255,255,.12); }
+    *{box-sizing:border-box}
+    body{margin:0; height:100svh; display:grid; grid-template-columns:260px 1fr; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#f6f7fb}
+    aside{background:var(--bg); color:var(--fg); padding:16px 12px; position:relative}
+    .logo{font-weight:700; margin:6px 8px 14px; letter-spacing:.2px}
+    nav{display:grid; gap:6px}
+    nav button{all:unset; cursor:pointer; padding:10px 12px; border-radius:12px; display:flex; align-items:center; gap:10px}
+    nav button:hover{background:var(--muted)}
+    nav button.active{background:var(--muted); outline:1px solid rgba(255,255,255,.18)}
+    main{height:100%; }
+    iframe{width:100%; height:100%; border:0}
+    @media (max-width:920px){
+      body{grid-template-columns:1fr}
+      aside{position:fixed; z-index:10; inset:auto auto 16px 16px; padding:8px; border-radius:14px; background:rgba(31,42,107,.96)}
+      nav{grid-auto-flow:column; overflow:auto}
+      nav button{padding:8px 10px}
+      main{padding-top:0}
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="logo">VotreLogo</div>
+    <nav id="menu">
+      <button data-page="p_overview" class="active">Overview</button>
+      <button data-page="p_campaigns">Campaigns</button>
+      <button data-page="p_keywords">Keyword Analysis</button>
+      <button data-page="p_audience">Audience Insights</button>
+    </nav>
+  </aside>
+
+  <main>
+    <iframe id="report"
+      src="https://lookerstudio.google.com/embed/reporting/REPORT_ID/page/p_overview?rm=minimal">
+    </iframe>
+  </main>
+
+  <script>
+    const REPORT_ID = 'REPORT_ID'; // <-- remplacez-moi
+    const urlBase   = `https://lookerstudio.google.com/embed/reporting/${REPORT_ID}/page/`;
+    // Option : ajoutez ici vos paramètres/format d’URL (date range, paramètres, etc.)
+    const urlSuffix = '?rm=minimal'; // ex. '&ds5.param_cumul=true&range=last30days'
+
+    const iframe = document.getElementById('report');
+    document.getElementById('menu').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-page]');
+      if (!btn) return;
+      // Bascule la page
+      iframe.src = urlBase + btn.dataset.page + urlSuffix;
+      // État actif
+      document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('active', b===btn));
+    });
+  </script>
+</body>
+</html>
